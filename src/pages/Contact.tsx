@@ -1,22 +1,46 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
+import emailjs from "@emailjs/browser";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<string>("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log(formData);
+    setStatus("⏳ Sending...");
+
+    try {
+      await emailjs.send(
+        "service_1syhthq", // ✅ Your Service ID
+        "template_eb9zbed", // ✅ Your Template ID
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        "8g17ACm0qqTIKz0pb" // ✅ Your Public Key
+      );
+
+      setStatus("✅ Message sent successfully!");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      setStatus("❌ Failed to send message. Please try again.");
+    }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -37,6 +61,7 @@ const Contact = () => {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12">
+          {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -50,7 +75,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-gray-400">Email</p>
-                  <p className="text-lg">vaishnavisreepada46@gmail.com</p>
+                  <p className="text-lg">vaishnavisreepada@gmail.com</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -59,7 +84,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-gray-400">Phone</p>
-                  <p className="text-lg">+91 9059696374</p>
+                  <p className="text-lg">+91 8008031309</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -68,12 +93,13 @@ const Contact = () => {
                 </div>
                 <div>
                   <p className="text-gray-400">Location</p>
-                  <p className="text-lg">Hyderabad , India</p>
+                  <p className="text-lg">Hyderabad, India</p>
                 </div>
               </div>
             </div>
           </motion.div>
 
+          {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -81,12 +107,11 @@ const Contact = () => {
           >
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2">
+                <label className="block text-sm font-medium text-gray-400 mb-2">
                   Name
                 </label>
                 <input
                   type="text"
-                  id="name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
@@ -95,12 +120,11 @@ const Contact = () => {
                 />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-2">
+                <label className="block text-sm font-medium text-gray-400 mb-2">
                   Email
                 </label>
                 <input
                   type="email"
-                  id="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
@@ -109,12 +133,11 @@ const Contact = () => {
                 />
               </div>
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-400 mb-2">
+                <label className="block text-sm font-medium text-gray-400 mb-2">
                   Subject
                 </label>
                 <input
                   type="text"
-                  id="subject"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
@@ -123,11 +146,10 @@ const Contact = () => {
                 />
               </div>
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2">
+                <label className="block text-sm font-medium text-gray-400 mb-2">
                   Message
                 </label>
                 <textarea
-                  id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -144,6 +166,9 @@ const Contact = () => {
                 Send Message
               </button>
             </form>
+            {status && (
+              <p className="mt-4 text-center text-gray-300">{status}</p>
+            )}
           </motion.div>
         </div>
       </div>

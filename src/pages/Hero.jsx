@@ -23,31 +23,59 @@ const Hero = () => {
               Crafting exceptional digital experiences with React & Node.js. 
               Turning complex problems into elegant solutions.
             </p>
+
+            {/* Buttons */}
             <div className="flex flex-wrap gap-4">
-              <button className="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center gap-2 transition-colors">
+              {/* Resume Button */}
+              <a 
+                href="/Sreepada_Vaishnavi_Frontend_Developer.pdf"  // Place resume.pdf inside public/ folder
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center gap-2 transition-colors"
+              >
                 <FileText size={20} />
                 Download Resume
-              </button>
-              <button className="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg flex items-center gap-2 transition-colors">
+              </a>
+
+              {/* Contact Me */}
+              <a 
+                href="mailto:vaishnavi@example.com" // replace with your real email
+                className="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg flex items-center gap-2 transition-colors"
+              >
                 <Mail size={20} />
                 Contact Me
-              </button>
+              </a>
             </div>
+
+            {/* Social Links */}
             <div className="flex gap-6 mt-8">
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a 
+                href="https://github.com/vyshu808" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-gray-400 hover:text-white transition-colors"
+              >
                 <Github size={24} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-white transition-colors">
+              <a 
+                href="https://www.linkedin.com/in/sreepada-vaishnavi-80920635a/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="text-gray-400 hover:text-white transition-colors"
+              >
                 <Linkedin size={24} />
               </a>
             </div>
           </motion.div>
+
+          {/* Right Side (optional for profile image) */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             className="flex-1"
           >
+            {/* You can add your profile picture here */}
           </motion.div>
         </div>
       </div>
