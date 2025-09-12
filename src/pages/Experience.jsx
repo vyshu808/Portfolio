@@ -9,10 +9,11 @@ const Experience = () => {
       role: ' Full Stack Developer',
       period: '2023 - Present',
       description: [
-        'Led development of enterprise-scale React applications serving 100K+ users',
-        'Architected and implemented microservices using Node.js and AWS',
-        'Mentored junior developers and conducted code reviews',
-        'Improved application performance by 40% through optimization',
+        'Architected the frontend for an enterprise e-commerce platform using React.js, Redux, and Tailwind CSS.',
+        'Designed and developed reusable, modular UI components, increasing development efficiency. ',
+        'Implemented lazy loading, code splitting, and bundle optimization, improving load time. ',
+        'Developed advanced search, dynamic filtering, and sorting features to improve customer engagement',
+        'Integrated with REST and GraphQL APIs for real-time data synchronization.',
       ],
       technologies: ['React', 'JavaScript','HTML','CSS','Bootstrap','Node.js','Unit Testing'],
     },
@@ -21,13 +22,25 @@ const Experience = () => {
       role: 'Software Developer',
       period: '2022 - 2023',
       description: [
-        'Developed and maintained e-commerce platforms for Fortune 500 clients',
-        'Implemented responsive designs and improved mobile UX',
-        'Integrated payment gateways and third-party APIs',
-        'Reduced server response time by 50% through caching strategies',
+        'Delivered interactive e-commerce modules including checkout flows, cart updates, and discount features',
+        'Improved application performance metrics (Core Web Vitals & Lighthouse scores) through optimization. ',
+        'Built responsive, mobile-first UI layouts, ensuring seamless cross-device experience',
+        'Applied AJAX & DOM manipulation to enhance UI responsiveness without reloads',
       ],
       technologies: ['JavaScript', 'HTML','CSS',],
     },
+    {
+      company: 'TechMahindra',
+      role:'Technical Associate ',
+      period:'2021 - 2022 ',
+      description: [
+        'Provided technical support and troubleshooting for enterprise IT systems. ',
+        'Authored knowledge base articles and assisted with software configurations. ',
+        'Supported installations, updates, and deployments in enterprise environments. ',
+   
+      ],
+      technologies: ['Technical Support', 'Troubleshooting','IT Systems']
+    }
   ];
 
   return (

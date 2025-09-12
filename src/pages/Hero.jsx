@@ -1,12 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, FileText, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';   // <-- import Link
 
 const Hero = () => {
   return (
     <div className="min-h-screen pt-16 flex items-center">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
+          {/* Left Section */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -28,23 +30,23 @@ const Hero = () => {
             <div className="flex flex-wrap gap-4">
               {/* Resume Button */}
               <a 
-                href="/Sreepada_Vaishnavi_Frontend_Developer.pdf"  // Place resume.pdf inside public/ folder
+                href="/Sreepada_Vaishnavi_Frontend_Developer.pdf" 
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center gap-2 transition-colors"
               >
                 <FileText size={20} />
-                Download Resume
+                View Resume
               </a>
 
-              {/* Contact Me */}
-              <a 
-                href="mailto:vaishnavi@example.com" // replace with your real email
+              {/* Contact Me -> Navigate to /contact */}
+              <Link 
+                to="/contact"    // <-- route to contact page
                 className="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg flex items-center gap-2 transition-colors"
               >
                 <Mail size={20} />
                 Contact Me
-              </a>
+              </Link>
             </div>
 
             {/* Social Links */}

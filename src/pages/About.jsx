@@ -23,13 +23,13 @@ const About = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <p className="text-xl text-gray-300 leading-relaxed mb-6">
-              With over 3 years of experience in full-stack development, I've had the privilege
+              With over 4 years of experience in full-stack development, I've had the privilege
               of working with industry leaders like Accenture and OSS Technologies. My journey
               in tech has been driven by a passion for creating efficient, scalable, and
               user-friendly applications.
             </p>
             <p className="text-xl text-gray-300 leading-relaxed">
-              I specialize in modern web technologies including React, Node.js, and AWS,
+              I specialize in modern web technologies including React, JavaScript,HTML,Tailwind CSS and Node.js
               combining technical expertise with a keen eye for design to deliver exceptional
               digital experiences.
             </p>
